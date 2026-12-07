@@ -46,9 +46,9 @@
     "npm:@opentelemetry/api@^1.9.0": "1.10.0",
     "npm:@preact/signals@^2.11.4": "2.11.4_preact@11.2.0__preact-render-to-string@6.8.3_preact-render-to-string@6.8.3__preact@11.2.0",
     "npm:@preact/signals@^2.5.1": "2.11.4_preact@11.2.0__preact-render-to-string@6.8.3_preact-render-to-string@6.8.3__preact@11.2.0",
-    "npm:@prefresh/vite@^2.4.8": "2.4.12_preact@11.2.0__preact-render-to-string@6.8.3_vite@8.4.0__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12",
+    "npm:@prefresh/vite@^2.4.8": "2.4.12_preact@11.2.0__preact-render-to-string@6.8.3_vite@8.4.1__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12",
     "npm:@remix-run/node-fetch-server@0.12": "0.12.0",
-    "npm:@tailwindcss/vite@^4.3.5": "4.3.5_vite@8.4.0__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12",
+    "npm:@tailwindcss/vite@^4.3.5": "4.3.5_vite@8.4.1__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12",
     "npm:@types/babel__core@^7.20.5": "7.20.5",
     "npm:@types/node@^26.6.11": "26.6.11",
     "npm:esbuild-wasm@~0.25.11": "0.25.12",
@@ -62,7 +62,7 @@
     "npm:rollup@^4.55.1": "4.63.1",
     "npm:tailwindcss@^4.3.5": "4.3.5",
     "npm:vite@^7.1.4": "7.3.8_@types+node@26.6.11",
-    "npm:vite@^8.4.0": "8.4.0_@types+node@26.6.11_esbuild@0.25.12"
+    "npm:vite@^8.4.1": "8.4.1_@types+node@26.6.11_esbuild@0.25.12"
   },
   "jsr": {
     "@deno/esbuild-plugin@1.2.1": {
@@ -848,7 +848,7 @@
     "@prefresh/utils@1.2.1": {
       "integrity": "sha512-vq/sIuN5nYfYzvyayXI4C2QkprfNaHUQ9ZX+3xLD8nL3rWyzpxOm1+K7RtMbhd+66QcaISViK7amjnheQ/4WZw=="
     },
-    "@prefresh/vite@2.4.12_preact@11.2.0__preact-render-to-string@6.8.3_vite@8.4.0__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12": {
+    "@prefresh/vite@2.4.12_preact@11.2.0__preact-render-to-string@6.8.3_vite@8.4.1__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12": {
       "integrity": "sha512-FY1fzXpUjiuosznMV0YM7XAOPZjB5FIdWS0W24+XnlxYkt9hNAwwsiKYn+cuTEoMtD/ZVazS5QVssBr9YhpCQA==",
       "dependencies": [
         "@babel/core",
@@ -857,7 +857,7 @@
         "@prefresh/utils",
         "@rollup/pluginutils",
         "preact@11.2.0_preact-render-to-string@6.8.3",
-        "vite@8.4.0_@types+node@26.6.11_esbuild@0.25.12"
+        "vite@8.4.1_@types+node@26.6.11_esbuild@0.25.12"
       ]
     },
     "@remix-run/node-fetch-server@0.12.0": {
@@ -1167,13 +1167,13 @@
         "@tailwindcss/oxide-win32-x64-msvc"
       ]
     },
-    "@tailwindcss/vite@4.3.5_vite@8.4.0__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12": {
+    "@tailwindcss/vite@4.3.5_vite@8.4.1__@types+node@26.6.11__esbuild@0.25.12_@types+node@26.6.11_esbuild@0.25.12": {
       "integrity": "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==",
       "dependencies": [
         "@tailwindcss/node",
         "@tailwindcss/oxide",
         "tailwindcss",
-        "vite@8.4.0_@types+node@26.6.11_esbuild@0.25.12"
+        "vite@8.4.1_@types+node@26.6.11_esbuild@0.25.12"
       ]
     },
     "@types/babel__core@7.20.5": {
@@ -1653,8 +1653,8 @@
       ],
       "bin": true
     },
-    "vite@8.4.0_@types+node@26.6.11_esbuild@0.25.12": {
-      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==",
+    "vite@8.4.1_@types+node@26.6.11_esbuild@0.25.12": {
+      "integrity": "sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==",
       "dependencies": [
         "@types/node",
         "esbuild@0.25.12",
@@ -1693,7 +1693,7 @@
       "npm:preact-render-to-string@^6.8.3",
       "npm:preact@^11.2.0",
       "npm:tailwindcss@^4.3.5",
-      "npm:vite@^8.4.0"
+      "npm:vite@^8.4.1"
     ]
   }
 }
