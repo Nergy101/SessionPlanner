@@ -9,6 +9,13 @@ updates:
     groups:
       deno:
         patterns: ["*"]
+    # Majors that break the build: @fresh/core 2.x renders with preact 10, and
+    # vite 8 (rolldown) cannot resolve the JSR @fresh/plugin-vite import.
+    ignore:
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "docker"
     directory: "/"
