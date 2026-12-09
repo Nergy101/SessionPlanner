@@ -32,6 +32,7 @@
     "people": "matties",
     "notes": "kladblok",
     "data": "gegevens",
+    "happy holidays ★": "fijne feestdagen, mattie ★",
 
     // ---- statuses & their meaning ----
     "idea": "plannetje",
@@ -452,6 +453,7 @@
 
   /** Strings with numbers or names in them. The whole string must match. */
   const PATTERNS = [
+    [/^hello (\d+) ✦$/, (y) => `${y}, we gaan knallen ✦`],
     [/^(\d+) subjects?$/, (n) => `${n} tori${n === "1" ? "" : "'s"}`],
     [
       /^(\d+) subjects? planned\.$/,

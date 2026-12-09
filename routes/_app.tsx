@@ -4,6 +4,7 @@ import { asset } from "fresh/runtime";
 import ThemeToggle from "@/islands/ThemeToggle.tsx";
 import StraatToggle from "@/islands/StraatToggle.tsx";
 import { publicPageMode } from "@/services/public_page.ts";
+import { currentSeason, newYearAt, type Season } from "@/services/season.ts";
 
 /** Only the dashboard is public; the rest show once signed in. */
 const NAV = [
@@ -14,6 +15,12 @@ const NAV = [
   { href: "/notes", label: "notes", public: false },
   { href: "/data", label: "data", public: false },
 ];
+
+/** The sticker under the logo while a seasonal theme is on. */
+function seasonGreeting(season: Season): string {
+  if (season === "xmas") return "happy holidays ★";
+  return `hello ${newYearAt(new Date())} ✦`;
+}
 
 export default function App(
   { Component, url, state }: PageProps<unknown, State>,
@@ -35,6 +42,8 @@ export default function App(
     href === "/" ? url.pathname === "/" : url.pathname.startsWith(href);
 
   const current = visibleNav.find((item) => active(item.href));
+
+  const season = currentSeason(url);
 
   const navLinks = (vertical: boolean) =>
     visibleNav.map((item) => {
@@ -74,7 +83,7 @@ export default function App(
     : <a href="/login" class="ui-btn ui-btn-ghost">Log in</a>;
 
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="light" data-season={season ?? undefined}>
       <head>
         <meta charset="utf-8" />
         <meta
@@ -117,6 +126,7 @@ export default function App(
         <script src={asset("/require-input.js")} defer />
       </head>
       <body>
+        {season && <div class="season-fx" aria-hidden="true"></div>}
         {bare ? <Component /> : (
           <div class="app-shell">
             <a href="#main" class="skip-link">
@@ -132,6 +142,11 @@ export default function App(
                 {logo(26)}
                 <span class="sp-word">session planner</span>
               </a>
+              {season && (
+                <span class="sticker season-greeting">
+                  {seasonGreeting(season)}
+                </span>
+              )}
 
               <nav class="flex flex-col gap-1.5" aria-label="Sections">
                 {navLinks(false)}

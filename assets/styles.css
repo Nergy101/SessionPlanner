@@ -2213,3 +2213,307 @@ html.straat:not(.straat-ready) body {
     text-align: center;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Seasonal themes. `data-season` on <html> is set by the server from the date
+   in Amsterdam (services/season.ts): "xmas" from 10 to 30 December, "newyear"
+   from 31 December up to and including 8 January. Each season swaps the
+   colour tokens for both light and dark, and .season-fx paints click-through
+   decoration behind the page.
+   --------------------------------------------------------------------------- */
+
+/* ---- christmas: holly red, pine green, falling snow, a string of lights ---- */
+[data-season="xmas"] {
+  --color-bg: #fbf1e4;
+  --color-surface: #fffdf8;
+  --color-surface-2: #f5e3cf;
+  --color-primary: #d7322b;
+  --color-on-primary: #ffffff;
+  --color-next: #9edcb3;
+  --season-flake: rgb(120 150 185 / 0.55);
+  --season-on-line: #f4c430;
+  --season-a: #d7322b;
+  --season-b: #f4c430;
+  --season-c: #2f9e5b;
+  --season-d: #4aa3df;
+}
+
+[data-season="xmas"][data-theme="dark"] {
+  --color-bg: #0f1c16;
+  --color-surface: #15261e;
+  --color-surface-2: #1d3329;
+  --color-line: #46685a;
+  --color-text: #f1ebdf;
+  --color-muted: #a9bdb0;
+  --color-primary: #e0473d;
+  --color-on-primary: #ffffff;
+  --color-next: #3e9a67;
+  --season-flake: rgb(255 255 255 / 0.8);
+}
+
+[data-season="xmas"] .sp-mark {
+  --c: #2f9e5b;
+  --y: #d7322b;
+}
+
+/* ---- new year: midnight and gold, confetti, fireworks ---- */
+[data-season="newyear"] {
+  --color-bg: #fbf6ea;
+  --color-surface: #ffffff;
+  --color-surface-2: #efe7d2;
+  --color-primary: #1d2257;
+  --color-on-primary: #ffd65a;
+  --color-next: #ffd65a;
+  --shadow-focus: 0 0 0 3px #e0a800;
+  --season-on-line: #ffd65a;
+  --season-a: #e0a800;
+  --season-b: #e8508a;
+  --season-c: #6d5ce8;
+  --season-d: #20a7b8;
+}
+
+[data-season="newyear"][data-theme="dark"] {
+  --color-bg: #0c0e22;
+  --color-surface: #151839;
+  --color-surface-2: #1e2250;
+  --color-line: #4d5290;
+  --color-text: #f4f0e3;
+  --color-muted: #b5b4d2;
+  --color-primary: #f5c84c;
+  --color-on-primary: #111111;
+  --color-next: #8b7bff;
+  --shadow-focus: 0 0 0 3px #f5c84c;
+  --season-a: #f5c84c;
+  --season-b: #ff6fa8;
+  --season-c: #9b8cff;
+  --season-d: #46d3e0;
+}
+
+[data-season="newyear"] .sp-mark {
+  --c: #1d2257;
+  --y: #ffd65a;
+}
+
+[data-season="newyear"][data-theme="dark"] .sp-mark {
+  --c: #8b7bff;
+  --y: #f5c84c;
+}
+
+/* The in-card next-step buttons put the primary colour on the line colour in
+   light mode; red or midnight on black is unreadable, so they go gold instead. */
+[data-season] .ui-btn-next,
+[data-season] .ui-btn-plan {
+  color: var(--season-on-line);
+}
+
+[data-season][data-theme="dark"] .ui-btn-next,
+[data-season][data-theme="dark"] .ui-btn-plan {
+  color: var(--color-on-primary);
+}
+
+/* ---- greeting sticker under the logo ---- */
+.season-greeting {
+  align-self: flex-start;
+  margin: -8px 0 14px 4px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: rotate(-3deg);
+}
+
+/* ---- decoration layer: fixed and click-through, behind the page so snow
+   and confetti never drift over text; only the lights hang on top. ---- */
+.season-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.season-fx ~ * {
+  position: relative;
+  z-index: 1;
+}
+
+.season-fx::before,
+.season-fx::after {
+  content: "";
+  position: absolute;
+}
+
+/* Snow: two tiled layers of flakes that fall at different speeds. */
+[data-season="xmas"] .season-fx::before,
+[data-season="xmas"] .season-fx::after {
+  inset: 0;
+  background-repeat: repeat;
+}
+
+[data-season="xmas"] .season-fx::before {
+  background-image:
+    radial-gradient(circle at 20px 30px, var(--season-flake) 2px, transparent
+    3px),
+    radial-gradient(circle at 140px 110px, var(--season-flake) 1.5px,
+    transparent 2.5px),
+    radial-gradient(circle at 90px 200px, var(--season-flake) 2.5px, transparent
+    3.5px),
+    radial-gradient(circle at 210px 160px, var(--season-flake) 1.5px,
+    transparent 2.5px);
+  background-size: 240px 240px;
+}
+
+[data-season="xmas"] .season-fx::after {
+  background-image:
+    radial-gradient(circle at 60px 80px, var(--season-flake) 3px, transparent
+    4px),
+    radial-gradient(circle at 300px 260px, var(--season-flake) 3.5px,
+    transparent 4.5px),
+    radial-gradient(circle at 190px 340px, var(--season-flake) 2.5px,
+    transparent 3.5px);
+  background-size: 380px 380px;
+  opacity: 0.8;
+}
+
+/* String of lights along the top edge: a wire with four colours of bulb.
+   Christmas hangs coloured bulbs, New Year's Eve gold-and-neon party lights. */
+[data-season] body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 24px;
+  z-index: 40;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 5px 7px at 12px 12px, var(--season-a) 90%,
+    transparent 100%) 0 0 / 96px 22px repeat-x,
+    radial-gradient(ellipse 5px 7px at 36px 14px, var(--season-b) 90%,
+    transparent 100%) 0 0 / 96px 22px repeat-x,
+    radial-gradient(ellipse 5px 7px at 60px 12px, var(--season-c) 90%,
+    transparent 100%) 0 0 / 96px 22px repeat-x,
+    radial-gradient(ellipse 5px 7px at 84px 14px, var(--season-d) 90%,
+    transparent 100%) 0 0 / 96px 22px repeat-x,
+    linear-gradient(var(--color-line), var(--color-line)) 0 4px / 100% 2px
+    no-repeat;
+}
+
+/* Room under the lights for the sticky mobile bar. */
+[data-season] .m-bar {
+  padding-top: max(26px, env(safe-area-inset-top) + 14px);
+}
+
+/* Confetti: coloured dots and slips on one 240px tile, drifting down. */
+[data-season="newyear"] .season-fx {
+  background-image:
+    radial-gradient(circle at 30px 40px, var(--season-a) 3px, transparent 4px),
+    radial-gradient(circle at 170px 110px, var(--season-b) 2.5px, transparent
+    3.5px),
+    radial-gradient(circle at 100px 200px, var(--season-c) 3px, transparent
+    4px),
+    radial-gradient(circle at 215px 180px, var(--season-d) 2.5px, transparent
+    3.5px),
+    radial-gradient(ellipse 7px 2.5px at 70px 120px, var(--season-b) 90%,
+    transparent 100%),
+    radial-gradient(ellipse 2.5px 7px at 200px 30px, var(--season-a) 90%,
+    transparent 100%),
+    radial-gradient(ellipse 7px 2.5px at 140px 160px, var(--season-d) 90%,
+    transparent 100%),
+    radial-gradient(ellipse 2.5px 7px at 20px 220px, var(--season-c) 90%,
+    transparent 100%);
+  background-size: 240px 240px;
+}
+
+/* Two firework bursts in the open background, blooming one after the other. */
+[data-season="newyear"] .season-fx::before,
+[data-season="newyear"] .season-fx::after {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(var(--season-a) 0 2.5deg, transparent 2.5deg
+    15deg),
+    repeating-conic-gradient(from 7.5deg, var(--season-b) 0 2.5deg, transparent
+    2.5deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 23% 60%,
+    transparent 70%);
+  mask: radial-gradient(circle, transparent 0 22%, #000 23% 60%, transparent
+    70%);
+  opacity: 0.55;
+}
+
+[data-season="newyear"] .season-fx::before {
+  left: 32%;
+  top: 66%;
+}
+
+[data-season="newyear"] .season-fx::after {
+  left: 58%;
+  top: 80%;
+  width: 200px;
+  height: 200px;
+  background:
+    repeating-conic-gradient(var(--season-d) 0 2.5deg, transparent 2.5deg
+    15deg),
+    repeating-conic-gradient(from 7.5deg, var(--season-c) 0 2.5deg, transparent
+    2.5deg 15deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-season="xmas"] .season-fx::before {
+    animation: season-fall 40s linear infinite;
+  }
+
+  [data-season="xmas"] .season-fx::after {
+    animation: season-fall-big 48s linear infinite;
+  }
+
+  [data-season] body::after {
+    animation: season-twinkle 1.6s steps(1) infinite;
+  }
+
+  [data-season="newyear"] .season-fx {
+    animation: season-fall 50s linear infinite;
+  }
+
+  [data-season="newyear"] .season-fx::before,
+  [data-season="newyear"] .season-fx::after {
+    animation: season-burst 3.2s ease-out infinite both;
+  }
+
+  [data-season="newyear"] .season-fx::after {
+    animation-delay: 1.6s;
+  }
+}
+
+/* Tiles are 240px and 380px; moving a whole number of tiles loops seamlessly. */
+@keyframes season-fall {
+  to {
+    background-position: 240px 960px;
+  }
+}
+
+@keyframes season-fall-big {
+  to {
+    background-position: -380px 1520px;
+  }
+}
+
+/* Chase the bulbs one slot along, so the colours seem to blink in turn. */
+@keyframes season-twinkle {
+  50% {
+    background-position: 24px 0, 24px 0, 24px 0, 24px 0, 0 4px;
+  }
+}
+
+@keyframes season-burst {
+  0% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 0;
+  }
+}
