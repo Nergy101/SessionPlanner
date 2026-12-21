@@ -9,7 +9,7 @@
     "jsr:@fresh/core@^2.3.3": "2.3.3",
     "jsr:@fresh/plugin-vite@1.1.2": "1.1.2",
     "jsr:@fresh/plugin-vite@^1.1.2": "1.1.2",
-    "jsr:@kysely/kysely@~0.29.9": "0.29.9",
+    "jsr:@kysely/kysely@~0.29.10": "0.29.10",
     "jsr:@std/assert@^1.0.19": "1.0.19",
     "jsr:@std/bytes@^1.0.6": "1.0.6",
     "jsr:@std/cli@^1.0.32": "1.0.32",
@@ -129,8 +129,8 @@
         "npm:vite@^7.1.4"
       ]
     },
-    "@kysely/kysely@0.29.9": {
-      "integrity": "24c6e67941dc606473b587818f52f7d9ef0bed9fba7d2c15ebe942844a6d2ebf"
+    "@kysely/kysely@0.29.10": {
+      "integrity": "4794462624464ca4347d033221bdfc2b598f09c4655fd4f2b63d1bab1d3ed365"
     },
     "@std/assert@1.0.19": {
       "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
@@ -1533,7 +1533,7 @@
     "dependencies": [
       "jsr:@fresh/core@^2.3.3",
       "jsr:@fresh/plugin-vite@^1.1.2",
-      "jsr:@kysely/kysely@~0.29.9",
+      "jsr:@kysely/kysely@~0.29.10",
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/http@^1.1.4",
       "jsr:@std/path@^1.1.6",
